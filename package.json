@@ -1,7 +1,7 @@
 {
     "name": "@idevsec/creduent",
     "mcpName": "io.github.idevsec/creduent",
-    "version": "2.4.1",
+    "version": "2.5.0",
     "type": "module",
     "description": "The official JS/TS SDK for Creduent: the open standard and security protocol for cryptographic AI agent identity, authentication, and trust verification using Ed25519 and DNS.",
     "main": "./dist/cjs/index.js",

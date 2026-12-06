@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
-## [Unreleased]
+## [2.5.0] - 2026-12-06
 
 ### Added
 - **Pre-Rotation Key Commitment (`next_key_hash`)**: Added `computeNextKeyHash(nextPublicKey)` in `src/crypto.ts`, `next_key_hash` format validation (`^sha256:[a-f0-9]{64}$`) and `verifyKeyRotation(previousDoc, rotatedDoc)` in `src/verify.ts`, plus unit tests in `test/test.mjs`.
