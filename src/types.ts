@@ -48,6 +48,8 @@ export interface AgentDocument {
     capabilities?: string[];
     issued_at?: string;
     protocol?: AgentProtocol;
+    next_key_hash?: string;
+    tool_schema_hash?: string;
     signature?: string;
     [key: string]: any;
 }
@@ -57,8 +59,24 @@ export interface VerifyResult {
     agent_id?: string;
     dnssec_verified?: boolean;
     protocol?: AgentProtocol;
+    next_key_hash?: string;
+    tool_schema_hash?: string;
     reason?: string;
     document?: AgentDocument;
+}
+
+export interface KeyRotationVerifyResult {
+    valid: boolean;
+    next_key_hash?: string;
+    matched_public_key?: string;
+    reason?: string;
+}
+
+export interface ToolSchemaPinResult {
+    valid: boolean;
+    expected_hash?: string;
+    observed_hash?: string;
+    reason?: string;
 }
 
 export interface RenewPayload {

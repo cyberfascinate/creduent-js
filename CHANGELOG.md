@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 ### Added
+- **Pre-Rotation Key Commitment (`next_key_hash`)**: Added `computeNextKeyHash(nextPublicKey)` in `src/crypto.ts`, `next_key_hash` format validation (`^sha256:[a-f0-9]{64}$`) and `verifyKeyRotation(previousDoc, rotatedDoc)` in `src/verify.ts`, plus unit tests in `test/test.mjs`.
+- **Tool-Schema Hash Pinning (`tool_schema_hash`)**: Added `computeToolSchemaHash(tools)` in `src/crypto.ts`, `tool_schema_hash` validation and `verifyToolSchemaPin(doc, observedTools)` in `src/verify.ts` for `MCP03` rug-pull protection.
+- **Deterministic Admission Gate (`evaluateAdmission`)**: Added `src/admission.ts` (`evaluateAdmission(req)`) returning `allow`, `require_approval`, or `deny` across identity, DNSSEC, tool-schema pinning, CDT delegation, and `ProvenanceGuard` reversibility.
+- **Fail-Closed Key Expiry (`expires_at`)**: Enforced `keys[].expires_at` checks in `src/verify.ts` (rejecting expired or malformed key expiry timestamps, matching `creduent-python` parity).
+- **Cross-Namespace Spoofing & SSRF Hardening**: Added `assertSafeTargetUrl` (blocking private/link-local IPs and redirects), `Cache-Control: no-cache`/`no-store` consistency, and `Cross-Namespace Spoofing Detected` checks in `src/verify.ts` (matching `creduent-python` parity).
 - **OIDC Trusted Publishing & Sigstore Provenance (`release.yml`)**: Added GitHub Actions workflow `.github/workflows/release.yml` to publish `@idevsec/creduent` to npm with `--provenance` via OIDC on `v*` tags.
 - **Automated DCO Enforcement (`dco.yml`)**: Added `.github/workflows/dco.yml` to verify `Signed-off-by` trailers on all `main` pushes and pull requests.
 

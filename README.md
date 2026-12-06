@@ -193,6 +193,28 @@ If any active key produces a valid signature, the result is `valid: true`. The r
 
 ## API Reference
 
+### `computeNextKeyHash(nextPublicKey)`
+
+Computes a `sha256:<64-hex>` pre-rotation commitment for an `ed25519:<base64>` public key.
+
+### `verifyKeyRotation(previousDoc, rotatedDoc)`
+
+Verifies that `rotatedDoc` passes cryptographic verification and that at least one active public key in `rotatedDoc` matches the pre-committed `next_key_hash` in `previousDoc`.
+
+### `computeToolSchemaHash(tools)`
+
+Computes a deterministic `sha256:<64-hex>` hash over RFC 8785 JCS canonicalized tool definitions.
+
+### `verifyToolSchemaPin(doc, observedTools)`
+
+Verifies observed MCP/agent tool definitions against the pinned `tool_schema_hash` in a signed manifest (`MCP03` rug-pull protection).
+
+### `evaluateAdmission(request)`
+
+Deterministic single-call Policy Enforcement Point returning `"allow"`, `"require_approval"`, or `"deny"` across identity, DNSSEC, tool-schema pinning, CDT delegation, and `ProvenanceGuard` reversibility.
+
+---
+
 ### `verify(target)`
 
 Performs full cryptographic verification of an agent document.

@@ -90,3 +90,32 @@ export async function verifyWebhookSignature(
     }
 }
 
+async function sha256HexPrefixed(input: string): Promise<string> {
+    const bytes = new TextEncoder().encode(input);
+    const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+    const hex = Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    return `sha256:${hex}`;
+}
+
+/**
+ * Computes a pre-rotation key commitment ('sha256:<64-hex>') for a public key string ('ed25519:<base64>').
+ */
+export async function computeNextKeyHash(nextPublicKey: string): Promise<string> {
+    if (!nextPublicKey || !nextPublicKey.startsWith("ed25519:")) {
+        throw new Error("nextPublicKey must be in 'ed25519:<base64>' format");
+    }
+    return sha256HexPrefixed(nextPublicKey);
+}
+
+/**
+ * Computes a deterministic 'sha256:<64-hex>' hash over JCS-canonicalized MCP/agent tool definitions.
+ */
+export async function computeToolSchemaHash(tools: unknown[]): Promise<string> {
+    if (!Array.isArray(tools)) {
+        throw new Error("tools must be an array of tool definition objects");
+    }
+    return sha256HexPrefixed(canonicalize(tools));
+}
+
