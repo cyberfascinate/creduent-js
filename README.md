@@ -34,6 +34,7 @@ Performs fully **decentralized, local Ed25519 signature verification** using the
 - **Agent Framework Integrations**: First-class adapters for Vercel AI SDK, LangGraph JS, LangChain JS, and LlamaIndex TS.
 - **Identity-Based Rate Limiting (IBRL)**: Express and Hono middleware for identity throttling (`IdentityRateLimiter`) per cryptographically verified `agent_id`.
 - **Cryptographic Delegation & PoP Verification (CREDUENT-007)**: Issue attenuated Creduent Delegation Tokens (`signDelegation`), verify multi-hop delegation chains (`verifyDelegationChain`), and bind Proof-of-Possession (`signPopHeader`, `verifyPopHeader`) to neutralize token replay.
+- **Code-Execution Sandbox Guard (`evaluateSandboxCall`)**: Host-side enforcement for sandboxed code execution combining `verify`, optional `verifyDelegationChain`, `assertSafeTargetUrl` SSRF checks, `evaluateAdmission` gating, and host-signed `PoP` headers (`examples/sandbox_guard.mjs`).
 
 ---
 
@@ -361,6 +362,30 @@ const result = await verifyDelegationChain({
 });
 
 console.log("Delegation verified:", result.valid);
+```
+
+---
+
+### Code-Execution Sandbox Guard (`evaluateSandboxCall`)
+
+Enforce host-side Creduent verification, SSRF target URL checks, admission gating, and Proof-of-Possession (`PoP`) header minting around sandboxed code execution (`examples/sandbox_guard.mjs`):
+
+```typescript
+import { evaluateSandboxCall } from "@idevsec/creduent";
+
+const guard = await evaluateSandboxCall({
+    agentDoc,
+    targetUrl: "https://api.example.com/v1/search",
+    toolName: "search_docs",
+    expectedAgentId: "creduent://example.com/bot",
+    reversibilityClass: "read_only",
+    observedTools: tools,
+    isRegistryBound: true,
+    hostPrivateKeyPem: privateKeyPem,
+    httpMethod: "POST",
+    tokenId: "sandbox-call-1",
+});
+console.log("Allowed:", guard.allowed, "Decision:", guard.decision);
 ```
 
 ---

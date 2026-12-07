@@ -778,6 +778,54 @@ describe("Path Traversal & Owner Scheme Hardening", () => {
             globalThis.fetch = origFetch;
         }
     });
+
+    test("evaluateSandboxCall enforces identity, SSRF guard, and admission gating", async () => {
+        const { evaluateSandboxCall } = await import("../dist/esm/index.js");
+        const pair = generateKeyPairSync("ed25519");
+        const pubDer = pair.publicKey.export({ type: "spki", format: "der" });
+        const pub = `ed25519:${pubDer.subarray(pubDer.length - 32).toString("base64")}`;
+        const payload = {
+            version: "1.0",
+            agent_id: "creduent://example.com/sbx",
+            owner: "https://example.com",
+            public_key: pub,
+            endpoint: "https://example.com/sandbox",
+            capabilities: ["http_fetch"],
+            protocol: "mcp",
+        };
+        const doc = { ...payload, signature: signData(pair.privateKey, canonicalize(payload)) };
+
+        const ok = await evaluateSandboxCall({
+            agent: doc,
+            expectedAgentId: "creduent://example.com/sbx",
+            toolName: "fetch_docs",
+            reversibilityClass: "read_only",
+            outboundUrl: "https://api.example.com/docs",
+            isRegistryBound: true,
+        });
+        assert.equal(ok.decision, "allow");
+        assert.equal(ok.ssrfSafe, true);
+
+        const ssrf = await evaluateSandboxCall({
+            agent: doc,
+            expectedAgentId: "creduent://example.com/sbx",
+            toolName: "fetch_docs",
+            reversibilityClass: "read_only",
+            outboundUrl: "https://169.254.169.254/latest/meta-data",
+            isRegistryBound: true,
+        });
+        assert.equal(ssrf.decision, "deny");
+        assert.equal(ssrf.ssrfSafe, false);
+
+        const spoof = await evaluateSandboxCall({
+            agent: doc,
+            expectedAgentId: "creduent://victim.com/sbx",
+            toolName: "fetch_docs",
+            reversibilityClass: "read_only",
+            isRegistryBound: true,
+        });
+        assert.equal(spoof.decision, "deny");
+    });
 });
 
 

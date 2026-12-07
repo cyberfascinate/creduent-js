@@ -56,7 +56,7 @@ export async function verifyDnssec(domain: string): Promise<boolean> {
 /**
  * Resolves an agent:// URI, http(s) URL, or domain to a well-known agent.json
  */
-function assertSafeTargetUrl(rawUrl: string, allowLocalhost: boolean): void {
+export function assertSafeTargetUrl(rawUrl: string, allowLocalhost: boolean): void {
     let parsed: URL;
     try {
         parsed = new URL(rawUrl);
