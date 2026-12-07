@@ -1,7 +1,7 @@
 {
     "name": "@idevsec/creduent",
     "mcpName": "io.github.idevsec/creduent",
-    "version": "2.6.0",
+    "version": "2.7.0",
     "type": "module",
     "description": "The official JS/TS SDK for Creduent: the open standard and security protocol for cryptographic AI agent identity, authentication, and trust verification using Ed25519 and DNS.",
     "main": "./dist/cjs/index.js",
@@ -26,7 +26,7 @@
         "build:esm": "tsc",
         "build:cjs": "tsc -p tsconfig.cjs.json",
         "build": "npm run build:esm && npm run build:cjs",
-        "test": "node --test test/test.mjs test/ibrl.test.mjs test/delegation.test.mjs test/did.test.mjs",
+        "test": "node --test test/test.mjs test/ibrl.test.mjs test/delegation.test.mjs test/did.test.mjs test/federation.test.mjs test/statuslist.test.mjs test/vc.test.mjs",
         "prepublishOnly": "npm run build"
     },
     "keywords": [

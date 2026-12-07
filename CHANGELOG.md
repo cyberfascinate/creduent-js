@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [2.7.0] - 2026-12-08
+
+### Added
+- **Cross-Registry Root-and-Node Trust & Federated Attestation (`CREDUENT-005`)**: Added `src/federation.ts` (`verifyFederatedAttestation`, `fetchRegistryMetadata`, `signThirdPartyAttestation`, `verifyThirdPartyAttestation`, `FederatedVerifyOptions`, `FederatedVerifyResult`, `RegistryMetadata`, `ThirdPartyAttestation`, `ThirdPartyAttestationResult`) for 2-hop Root -> Node -> Agent verification, Explicit Allowlist fallback, and third-party endorsements, with tests in `test/federation.test.mjs`.
+- **StatusList Bitstring Revocation (`CREDUENT-010`)**: Added `src/statuslist.ts` (`encodeStatusList`, `checkStatusList`, `StatusListDocument`, `StatusListCheckOptions`, `StatusListResult`) for constant-time $O(1)$ edge revocation checks (`test/statuslist.test.mjs`).
+- **W3C VC v2.0 Export & Verification (`CREDUENT-011`)**: Added `src/vc.ts` (`exportVerifiableCredential`, `verifyVerifiableCredential`, `VcVerifyResult`, `W3C_VC_V2_CONTEXT`) with `eddsa-jcs-2022` proof support (`test/vc.test.mjs`).
+
 ## [2.6.0] - 2026-12-07
 
 ### Added

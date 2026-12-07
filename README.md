@@ -35,6 +35,9 @@ Performs fully **decentralized, local Ed25519 signature verification** using the
 - **Identity-Based Rate Limiting (IBRL)**: Express and Hono middleware for identity throttling (`IdentityRateLimiter`) per cryptographically verified `agent_id`.
 - **Cryptographic Delegation & PoP Verification (CREDUENT-007)**: Issue attenuated Creduent Delegation Tokens (`signDelegation`), verify multi-hop delegation chains (`verifyDelegationChain`), and bind Proof-of-Possession (`signPopHeader`, `verifyPopHeader`) to neutralize token replay.
 - **Code-Execution Sandbox Guard (`evaluateSandboxCall`)**: Host-side enforcement for sandboxed code execution combining `verify`, optional `verifyDelegationChain`, `assertSafeTargetUrl` SSRF checks, `evaluateAdmission` gating, and host-signed `PoP` headers (`examples/sandbox_guard.mjs`).
+- **Cross-Registry Root-and-Node Trust & Federated Attestation (`CREDUENT-005`)**: Verify 2-hop `Root -> Node -> Agent` attestation chains (`verifyFederatedAttestation`), fetch `/.well-known/creduent-registry.json` metadata (`fetchRegistryMetadata`), and sign/verify third-party endorsements (`signThirdPartyAttestation`, `verifyThirdPartyAttestation`).
+- **StatusList Bitstring Revocation (`CREDUENT-010`)**: Encode and check compressed `gzip+base64url` revocation bitvectors (`encodeStatusList`, `checkStatusList`) in $O(1)$ edge time using Web Streams.
+- **W3C VC v2.0 Export & Verification (`CREDUENT-011`)**: Export attestations and endorsements as W3C Verifiable Credentials v2.0 (`exportVerifiableCredential`) and verify `eddsa-jcs-2022` proofs (`verifyVerifiableCredential`).
 
 ---
 
