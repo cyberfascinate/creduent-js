@@ -18,6 +18,7 @@ export * from "./types.js";
 export * from "./client.js";
 export * from "./verify.js";
 export * from "./admission.js";
+export * from "./sandbox.js";
 export { canonicalize, verifySignature, verifyWebhookSignature, computeNextKeyHash, computeToolSchemaHash } from "./crypto.js";
 export * from "./integrations/index.js";
 export { signPayload } from "./sign.js";

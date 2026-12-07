@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [2.6.0] - 2026-12-07
+
+### Added
+- **Code-Execution Sandbox Guard (`src/sandbox.ts`)**: Added `evaluateSandboxCall`, `SandboxCallRequest`, and `SandboxCallResult`, and exported `assertSafeTargetUrl` from `src/verify.ts` to unify host-side `verify`, optional `verifyDelegationChain`, SSRF checks, `evaluateAdmission` gating, and host-signed `PoP` headers for sandboxed code execution.
+- **Runnable Sandbox Example (`examples/sandbox_guard.mjs`)**: Demonstrates host-side enforcement for `read_only` and `irreversible` tool calls.
+
 ## [2.5.0] - 2026-12-06
 
 ### Added
