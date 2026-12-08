@@ -30,4 +30,5 @@ export * from "./ledger.js";
 export * from "./did.js";
 export * from "./ibrl.js";
 export * from "./delegation.js";
+export * from "./discovery.js";
 

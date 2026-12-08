@@ -26,7 +26,7 @@
         "build:esm": "tsc",
         "build:cjs": "tsc -p tsconfig.cjs.json",
         "build": "npm run build:esm && npm run build:cjs",
-        "test": "node --test test/test.mjs test/ibrl.test.mjs test/delegation.test.mjs test/did.test.mjs test/federation.test.mjs test/statuslist.test.mjs test/vc.test.mjs",
+        "test": "node --test test/test.mjs test/ibrl.test.mjs test/delegation.test.mjs test/did.test.mjs test/federation.test.mjs test/statuslist.test.mjs test/vc.test.mjs test/discovery.test.mjs",
         "prepublishOnly": "npm run build"
     },
     "keywords": [
