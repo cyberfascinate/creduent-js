@@ -38,6 +38,9 @@ Performs fully **decentralized, local Ed25519 signature verification** using the
 - **Cross-Registry Root-and-Node Trust & Federated Attestation (`CREDUENT-005`)**: Verify 2-hop `Root -> Node -> Agent` attestation chains (`verifyFederatedAttestation`), fetch `/.well-known/creduent-registry.json` metadata (`fetchRegistryMetadata`), and sign/verify third-party endorsements (`signThirdPartyAttestation`, `verifyThirdPartyAttestation`).
 - **StatusList Bitstring Revocation (`CREDUENT-010`)**: Encode and check compressed `gzip+base64url` revocation bitvectors (`encodeStatusList`, `checkStatusList`) in $O(1)$ edge time using Web Streams.
 - **W3C VC v2.0 Export & Verification (`CREDUENT-011`)**: Export attestations and endorsements as W3C Verifiable Credentials v2.0 (`exportVerifiableCredential`) and verify `eddsa-jcs-2022` proofs (`verifyVerifiableCredential`).
+- **Least-Disclosure Capability Discovery (`CREDUENT-012`)**: Query `GET /agents?capability=...` via `discoverAgents()` with minimal projection, SSRF guards, and PoP headers for `fleet` visibility.
+- **Ephemeral Subagent Pointers (`CREDUENT-013`)**: Mint, verify, and resolve short-lived (`<= 3600s`) CDT-bound `#ephemeral:<nonce>` pointers anchored to DNSSEC-verified parent keys (`createEphemeralPointer`, `verifyEphemeralPointer`, `resolveEphemeralPointer`).
+- **Interoperable Agent Metadata Exporter**: Project manifests and attestations to NANDA `AgentFacts`, OASF, and W3C VC v2.0 (`exportAgentFacts`).
 
 ---
 
