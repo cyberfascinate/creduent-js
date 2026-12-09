@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [2.8.0] - 2026-12-08
+
+### Added
+- **Least-Disclosure Capability Discovery (`CREDUENT-012`)**: Added `discoverAgents()`, `LeastDisclosureAgent`, `DiscoverAgentsOptions`, and `CapabilityDiscoveryResult` in `src/discovery.ts` (`test/discovery.test.mjs`).
+- **Ephemeral Subagent Pointers (`CREDUENT-013`)**: Added `createEphemeralPointer()`, `verifyEphemeralPointer()`, `resolveEphemeralPointer()`, and `MAX_EPHEMERAL_TTL_SECONDS` in `src/ephemeral.ts` with `CREDUENT-007` CDT binding and DNSSEC enforcement (`test/ephemeral.test.mjs`).
+- **Interoperable Agent Metadata Exporter**: Added `exportAgentFacts()` in `src/facts.ts` supporting NANDA `AgentFacts`, OASF, and W3C VC v2.0 (`test/facts.test.mjs`).
+
 ## [2.7.0] - 2026-12-08
 
 ### Added
