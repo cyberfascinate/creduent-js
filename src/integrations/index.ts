@@ -9,5 +9,11 @@ export {
     type GatewayVerifyResult,
     type CloudflareWorkerGatewayConfig,
 } from "./gateway.js";
+export {
+    buildMcpMarketplaceMetadata,
+    verifyMcpMarketplaceServer,
+    type McpMarketplaceExtension,
+    type McpMarketplaceVerifyResult,
+} from "./mcp_marketplace.js";
 
 
