@@ -35,4 +35,5 @@ export * from "./ephemeral.js";
 export * from "./facts.js";
 export * from "./http_signatures.js";
 export * from "./policy.js";
+export * from "./oauth_bridge.js";
 
