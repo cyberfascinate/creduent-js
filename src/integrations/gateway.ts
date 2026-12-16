@@ -174,7 +174,10 @@ export async function verifyGatewayRequest(options: GatewayVerifyOptions): Promi
     }
 
     const resolvedAgentId = agentId ?? "";
-    const trustLevel = trustLevels[resolvedAgentId] ?? (httpSigValid ? "verified" : "unverified");
+    let trustLevel = "unverified";
+    if (httpSigValid || delegationValid) {
+        trustLevel = trustLevels[resolvedAgentId] ?? (httpSigValid ? "verified" : "unverified");
+    }
 
     const decision = evaluatePolicy(policy, {
         agentId: resolvedAgentId,

@@ -375,18 +375,32 @@ export function verifyHttpRequest(options: VerifyHttpRequestOptions): HttpSignat
     }
 
     const nonceCacheKey = nonceVal ? `${keyid}|${nonceVal}` : undefined;
-    if (seenNonces && nonceCacheKey && seenNonces.has(nonceCacheKey)) {
-        return {
-            valid: false,
-            keyid,
-            coveredComponents: components,
-            created: createdTs,
-            expires: expiresTs,
-            nonce: nonceVal,
-            tag: tagVal,
-            error: "Replayed HTTP signature nonce detected.",
-            errorCode: "HTTP_SIG_REPLAY",
-        };
+    if (seenNonces) {
+        if (!nonceCacheKey) {
+            return {
+                valid: false,
+                keyid,
+                coveredComponents: components,
+                created: createdTs,
+                expires: expiresTs,
+                tag: tagVal,
+                error: "Nonce parameter is required when anti-replay is enabled.",
+                errorCode: "HTTP_SIG_REPLAY",
+            };
+        }
+        if (seenNonces.has(nonceCacheKey)) {
+            return {
+                valid: false,
+                keyid,
+                coveredComponents: components,
+                created: createdTs,
+                expires: expiresTs,
+                nonce: nonceVal,
+                tag: tagVal,
+                error: "Replayed HTTP signature nonce detected.",
+                errorCode: "HTTP_SIG_REPLAY",
+            };
+        }
     }
 
     const bodyBytes = toBytes(body);
