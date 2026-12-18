@@ -7,6 +7,8 @@ const {
     verifyDelegationChain,
     signPopHeader,
     verifyPopHeader,
+    issueConsentGrant,
+    verifyTwoTierDelegation,
 } = await import("../dist/esm/delegation.js");
 
 function makeKeypair() {
@@ -290,6 +292,55 @@ describe("CDT Delegation & Proof-of-Possession (CREDUENT-007)", () => {
         assert.equal(res.valid, true);
         assert.equal(res.rootDelegator, "creduent://corp/parent");
         assert.equal(res.leafDelegate, "creduent://corp/child");
+    });
+
+    test("Two-Tier Delegation Grants & Two-Issuer Authority Model", async () => {
+        const user = makeKeypair();
+        const orch = makeKeypair();
+        const sub = makeKeypair();
+
+        const grant = issueConsentGrant({
+            grantor: "mailto:alice@acme.com",
+            grantorPrivateKeyPem: user.pem,
+            grantorPublicKey: user.pubStr,
+            agentId: "creduent://acme.com/orchestrator",
+            scopes: ["invoice.read", "admin.delete"],
+        });
+
+        const cdt = signDelegation({
+            delegatorPrivateKeyPem: orch.pem,
+            delegatorUri: "creduent://acme.com/orchestrator",
+            delegateUri: "creduent://acme.com/subagent",
+            delegatePublicKey: sub.pubStr,
+            constraints: { allowed_capabilities: ["invoice.read", "audit.log"] },
+        });
+
+        const ok = await verifyTwoTierDelegation({
+            consentGrant: grant,
+            platformCapabilities: ["invoice.read", "audit.log"],
+            cdtChain: [cdt],
+            trustedPublicKeys: { "creduent://acme.com/orchestrator": orch.pubStr },
+            requiredCapability: "invoice.read",
+        });
+        assert.equal(ok.valid, true);
+        assert.deepEqual(ok.effectiveAuthority, ["invoice.read"]);
+
+        const denied = await verifyTwoTierDelegation({
+            consentGrant: grant,
+            platformCapabilities: ["invoice.read", "audit.log"],
+            cdtChain: [cdt],
+            trustedPublicKeys: { "creduent://acme.com/orchestrator": orch.pubStr },
+            requiredCapability: "admin.delete",
+        });
+        assert.equal(denied.valid, false);
+        assert.equal(denied.errorCode, "TWO_ISSUER_AUTHORITY_DENIED");
+
+        const tampered = await verifyTwoTierDelegation({
+            consentGrant: { ...grant, scopes: ["invoice.read", "audit.log"] },
+            platformCapabilities: ["invoice.read", "audit.log"],
+        });
+        assert.equal(tampered.valid, false);
+        assert.equal(tampered.errorCode, "GRANT_SIGNATURE_INVALID");
     });
 });
 

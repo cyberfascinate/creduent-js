@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [2.9.0] - 2026-12-18
+
+### Added
+- **Two-Tier Delegation Grants & Two-Issuer Authority (`CREDUENT-007` §12)**: Added `issueConsentGrant()`, `evaluateEffectiveAuthority()`, `verifyTwoTierDelegation()`, `ConsentGrant`, and `TwoTierDelegationResult` in `src/delegation.ts`.
+- **In-Process Policy Enforcement (`CREDUENT-014`)**: Added `AgentPolicyObject`, `PolicyRule`, `PolicyContext`, `PolicyDecision`, and `evaluatePolicy()` in `src/policy.ts`.
+- **Wire-Level HTTP Message Signatures (`CREDUENT-015`)**: Added `signHttpRequest()`, `verifyHttpRequest()`, `computeContentDigest()`, and `HttpSignatureResult` in `src/http_signatures.ts` with mandatory anti-replay nonce enforcement when `seenNonces` is enabled.
+- **RFC 8693 OAuth 2.0 Token Exchange & CIMD (`CREDUENT-016`)**: Added `buildTokenExchangeRequest()`, `issueEnterpriseJwt()`, `verifyEnterpriseJwt()`, and `exportCimdMetadata()` in `src/oauth_bridge.ts`.
+- **Zero-Trust Gateway, Cloudflare Workers & MCP Marketplace**: Added `verifyGatewayRequest()` and `createCloudflareWorkerHandler()` in `src/integrations/gateway.ts`, plus `verifyMcpMarketplaceServer()` and `buildMcpMarketplaceMetadata()` in `src/integrations/mcp_marketplace.ts`.
+
 ## [2.8.0] - 2026-12-08
 
 ### Added
